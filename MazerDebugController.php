@@ -2,7 +2,7 @@
 
 namespace yii2\theme\mazer;
 
-class TestController extends \yii\web\Controller
+class MazerDebugController extends \yii\web\Controller
 {
 	public function init()
 	{
