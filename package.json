@@ -1,23 +1,19 @@
 {
   "scripts": {
-    "test": "npx mix",
-    "prod": "cross-env NODE_ENV=production npx mix"
+    "dev": "vite",
+    "build": "vite build",
+    "prod": "vite build && npm run cleanup",
+    "cleanup": "cd assets/dist && for f in app.css app-dark.css auth.css; do [ -f \"$f\" ] && mv \"$f\" \"${f%.css}.min.css\"; done",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@sweetalert2/theme-dark": "^5.0.15",
     "bootstrap": "~5",
     "bootstrap-icons": "~1",
-    "laravel-mix": "~6",
     "mazer": "github:zuramai/mazer#main",
     "perfect-scrollbar": "~1",
-    "resolve-url-loader": "^5.0.0",
     "sass": "^1.90.0",
-    "sass-loader": "^13.3.2",
-    "script-loader": "^0.7.2",
-    "ts-loader": "^9.4.4",
-    "typescript": "^5.2.2",
-    "cross-env": "~7",
-    "webpack": "~5"
+    "vite": "^8.4.0"
   },
   "overrides": {
     "mazer": {
