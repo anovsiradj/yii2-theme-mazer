@@ -16,7 +16,6 @@ this theme has 2 layout options,
 'layout' => 'mainy', // or 'mainx'
 'components' => [
 	'assetManager' => [
-		'forceCopy' => !YII_ENV_PROD,
 		'linkAssets' => true,
 		'appendTimestamp' => true,
 	],
@@ -33,12 +32,14 @@ this theme has 2 layout options,
 ],
 ```
 
+put the built mazer assets into `@webroot/assets/mazer` (default in `MazerAsset`), or override the path via `assetManager` config if your app builds them elsewhere.
+
 by default it is using dark theme, to use light theme only do this:
 
 ```php
 'assetManager' => [
 	'bundles' => [
-		\yii2\theme\mazer\MainAsset::class => [
+		\yii2\theme\mazer\MazerAsset::class => [
 			'css' => [
 				'app.min.css',
 			],
@@ -49,22 +50,35 @@ by default it is using dark theme, to use light theme only do this:
 
 to override views, copy and paste (copas) file from `./vendor/anovsiradj/yii2-theme-mazer/views` to `./views/`.
 
-for example, override `main_sidebar.php`.
-copas from `./vendor/anovsiradj/yii2-theme-mazer/views/main_sidebar.php` to `./views/main_sidebar.php`.
+for example, override `mainy_sidebar.php`.
+copas from `./vendor/anovsiradj/yii2-theme-mazer/views/layouts/mainy_sidebar.php` to `./views/layouts/mainy_sidebar.php`.
 
 ### developments
 
+assets are built with vite from mazer source, installed as a git devDependency (mazer is not published on the npm registry, npm installs it directly from git):
+
 ```sh
-git clone ...
 cd yii2-theme-mazer
 
 npm install
 # npm update --save-dev --dev
 
-# must in this order, cause webpack-mix is broken.
 npm run prod
-npm run test
+```
 
+notes:
+
+- `mazer` comes from `github:zuramai/mazer#main` (see `devDependencies` + `overrides` in `package.json`). if npm refuses git package fetches, enable it first: `npm config set allow-git all`.
+- `vite build` (`vite.config.js`) compiles the starter entries in `assets/src/` plus mazer's `auth.scss`, into `assets/dist`:
+  - `app.min.css`, `app-dark.min.css`, `auth.min.css`
+  - `app.min.js` (bundles bootstrap + perfect-scrollbar + mazer sidebar/dark/initTheme), `horizontal-layout.min.js` (mainx only)
+  - `fonts/`, `images/` (logo, svg-loaders, bg, avatar)
+- `assets/src/` is a starter: consumers can copy it into their own app and import it directly from their own vite config. it needs the same mazer aliases (`~mazer`, `~bootstrap`, `~bootstrap-icons`, `~perfect-scrollbar`, `~@fontsource`) in their vite config.
+- build output is always minified (js via rolldown `oxc`, css via `cssMinify`).
+- `./assets/dist` is a build artifact, it is not in git. rebuild it whenever mazer upstream updates.
+- consumers put the build output into `@webroot/assets/mazer` (default in `MazerAsset`); customize via `assetManager` config if needed.
+
+```sh
 # create fresh yii2-app-basic for debugging
 composer create-project --prefer-dist yiisoft/yii2-app-basic
 
@@ -79,7 +93,7 @@ add this to `./config/web.php`:
 ```php
 [
 	'controllerMap' => [
-		'mazer' => \yii2\theme\mazer\TestController::class,
+		'mazer' => \yii2\theme\mazer\MazerDebugController::class,
 	],
 ]
 ```
