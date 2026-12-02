@@ -1,19 +1,18 @@
 <?php
-use jeemce\AppView;
+
 use yii\helpers\Html;
-use yii\helpers\Url;
 
 /**
- * @var AppView $this
+ * @var yii\web\View $this
  * @var string $name
  * @var string $message
- * @var Exception $exception
  */
 
-$this->title = $this->params['pageName'] = $name;
+$this->title = $name;
 ?>
 
 <div class="error-page">
+	<h1 class="error-title"><?= Html::encode($name) ?></h1>
 	<p class="fs-5 text-gray-600">
 		<?= nl2br(Html::encode($message)) ?>
 	</p>

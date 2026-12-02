@@ -40,6 +40,6 @@ $this->params['pageSubtitle'] ??= null;
 	</div>
 </div>
 
-<section class="section">
+<main class="section">
 	<?= $content ?>
-</section>
+</main>

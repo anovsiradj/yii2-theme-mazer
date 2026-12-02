@@ -1,6 +1,6 @@
 <?php
 
-use yii2\theme\mazer\MainAsset;
+use yii2\theme\mazer\MazerAsset;
 use yii\helpers\Html;
 
 /**
@@ -8,7 +8,9 @@ use yii\helpers\Html;
  * @var string $content
  */
 
-$themeMazer = MainAsset::register($this);
+$themeMazer = MazerAsset::register($this);
+
+$this->registerCss(".user-menu .user-dropdown-status, .user-name h6, .user-name p, .text-body-secondary, .footer.text-muted { color: #5c6770 !important; } code { color: #b02a6f !important; }");
 ?>
 
 <?php $this->beginPage() ?>
@@ -18,6 +20,7 @@ $themeMazer = MainAsset::register($this);
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Mazer admin dashboard theme for Yii2.">
 	<title><?= Html::encode($this->title) ?></title>
 	<?php $this->head() ?>
 </head>

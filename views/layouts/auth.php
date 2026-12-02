@@ -1,6 +1,6 @@
 <?php
 
-use yii2\theme\mazer\MainAsset;
+use yii2\theme\mazer\MazerAsset;
 use yii\helpers\Html;
 
 /**
@@ -8,8 +8,10 @@ use yii\helpers\Html;
  * @var string $content
  */
 
-$themeMazer = MainAsset::register($this);
-$themeMazer->css[] = 'auth.css';
+$themeMazer = MazerAsset::register($this);
+
+$this->registerCss("#auth-left .auth-subtitle, #auth-left .form-check-label { color: #5c6770; }");
+$themeMazer->css[] = 'auth.min.css';
 ?>
 
 <?php $this->beginPage() ?>
@@ -19,6 +21,7 @@ $themeMazer->css[] = 'auth.css';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Signin to your Mazer admin account.">
 
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
@@ -26,9 +29,9 @@ $themeMazer->css[] = 'auth.css';
 
 <body>
     <?php $this->beginBody() ?>
-    <div id="auth">
+    <main id="auth">
         <?= $content ?>
-    </div>
+    </main>
 
     <?php $this->endBody() ?>
 </body>

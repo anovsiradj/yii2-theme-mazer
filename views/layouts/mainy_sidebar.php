@@ -1,17 +1,19 @@
 <?php
 
-use yii2\theme\mazer\MainAsset;
+use yii2\theme\mazer\MazerAsset;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 /**
- * @var yii\web\View $this
+ * @var \yii\web\View $this
  */
 
-$themeMazer = MainAsset::register($this);
-?>
+// Get current layout from GET params
+$currentLayout = Yii::$app->getRequest()->getQueryParam('layout', 'mainy');
 
-<?php $this->registerJs(<<<'JS'
+$themeMazer = MazerAsset::register($this);
+
+$this->registerJs(<<<'JS'
 	/* auto active sidebar */
 	$('#sidebar ul.menu a').each(function() {
 		let href = this.getAttribute('href');
@@ -22,7 +24,8 @@ $themeMazer = MainAsset::register($this);
 			});
 		}
 	});
-JS) ?>
+JS);
+?>
 
 <div id="sidebar" class="active">
 	<div class="sidebar-wrapper active">
@@ -37,7 +40,7 @@ JS) ?>
 				<div class="theme-toggle d-flex gap-2 align-items-center mt-2">
 					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--system-uicons" width="20" height="20" preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
 						<g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M10.5 14.5c2.219 0 4-1.763 4-3.982a4.003 4.003 0 0 0-4-4.018c-2.219 0-4 1.781-4 4c0 2.219 1.781 4 4 4zM4.136 4.136L5.55 5.55m9.9 9.9l1.414 1.414M1.5 10.5h2m14 0h2M4.135 16.863L5.55 15.45m9.899-9.9l1.414-1.415M10.5 19.5v-2m0-14v-2" opacity=".3"></path>
+							<path d="M10.5 14.5c2.219 0 4-1.763 4-3.982a4.003 4.003 0 0 0-4-4.018c-2.219 0-4 1.781-4 4c0 2.219 1.781 4 4 4zM4.136 4.136L5.55 5.55m9.9 9.9l1.414 1.414M1.5 10.5h2m14 0h2m14 0h2M4.135 16.863L5.55 15.45m9.899-9.9l1.414-1.415M10.5 19.5v-2m0-14v-2" opacity=".3"></path>
 							<g transform="translate(-210 -1)">
 								<path d="M220.5 2.5v2m6.5.5l-1.5 1.5"></path>
 								<circle cx="220.5" cy="11.5" r="4"></circle>
@@ -46,7 +49,7 @@ JS) ?>
 						</g>
 					</svg>
 					<div class="form-check form-switch fs-6">
-						<input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer" />
+						<input class="form-check-input me-0" type="checkbox" id="toggle-dark" title="Toggle dark mode" aria-label="Toggle dark mode" style="cursor: pointer" />
 						<label class="form-check-label"></label>
 					</div>
 					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--mdi" width="20" height="20" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24">
@@ -55,7 +58,7 @@ JS) ?>
 				</div>
 
 				<div class="sidebar-toggler x">
-					<a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+					<a href="#" class="sidebar-hide d-xl-none d-block" title="Close sidebar" aria-label="Close sidebar"><i class="bi bi-x bi-middle"></i></a>
 				</div>
 			</div>
 		</div>
@@ -76,23 +79,23 @@ JS) ?>
 					</a>
 					<ul class="submenu">
 						<li class="submenu-item">
-							<a href="?layout=mainy">Vertical Navbar</a>
+							<a href="<?= Url::toRoute(['/mazer/index', 'layout' => 'mainy']) ?>" class="submenu-link<?= $currentLayout === 'mainy' ? ' active' : '' ?>">Vertical Navbar</a>
 						</li>
 						<li class="submenu-item">
-							<a href="?layout=mainx">Horizontal Menu</a>
+							<a href="<?= Url::toRoute(['/mazer/index', 'layout' => 'mainx']) ?>" class="submenu-link<?= $currentLayout === 'mainx' ? ' active' : '' ?>">Horizontal Menu</a>
 						</li>
 
 						<li class="submenu-item">
-							<a href="<?= Url::current(['layout' => 'auth', 'render' => '/auth/login']) ?>">LogIn</a>
+							<a class="submenu-link" href="<?= Url::toRoute(['/mazer/index', 'layout' => 'auth', 'render' => '/auth/login']) ?>">Login</a>
 						</li>
 						<li class="submenu-item">
-							<a href="<?= Url::current(['layout' => 'auth', 'render' => '/auth/signup']) ?>">SignUp</a>
+							<a class="submenu-link" href="<?= Url::toRoute(['/mazer/index', 'layout' => 'auth', 'render' => '/auth/signup']) ?>">Signup</a>
 						</li>
 						<li class="submenu-item">
-							<a href="<?= Url::current(['layout' => 'auth', 'render' => '/auth/forgot_password']) ?>">Forgot Password</a>
+							<a class="submenu-link" href="<?= Url::toRoute(['/mazer/index', 'layout' => 'auth', 'render' => '/auth/forgot_password']) ?>">Forgot Password</a>
 						</li>
 						<li class="submenu-item">
-							<a href="<?= Url::current(['layout' => 'auth', 'render' => '/auth/reset_password']) ?>">Reset Password</a>
+							<a class="submenu-link" href="<?= Url::toRoute(['/mazer/index', 'layout' => 'auth', 'render' => '/auth/reset_password']) ?>">Reset Password</a>
 						</li>
 					</ul>
 				</li>

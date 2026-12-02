@@ -1,6 +1,6 @@
 <?php
 
-use yii2\theme\mazer\MainAsset;
+use yii2\theme\mazer\MazerAsset;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -8,13 +8,13 @@ use yii\helpers\Url;
  * @var yii\web\View $this
  */
 
-$themeMazer = MainAsset::register($this);
+$themeMazer = MazerAsset::register($this);
 ?>
 
 <header class='mb-3'>
 	<nav class="navbar navbar-expand navbar-light navbar-top">
 		<div class="container-fluid">
-			<a href="#" class="burger-btn d-block">
+			<a href="#" class="burger-btn d-block" title="Toggle sidebar" aria-label="Toggle sidebar">
 				<i class="bi bi-justify fs-3"></i>
 			</a>
 
@@ -24,20 +24,8 @@ $themeMazer = MainAsset::register($this);
 
 			<div class="collapse navbar-collapse" id="navbarSupportedContent">
 				<ul class="navbar-nav ms-auto mb-lg-0">
-					<li class="nav-item dropdown me-1">
-						<a class="nav-link active dropdown-toggle text-gray-600" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-							<i class='bi bi-envelope bi-sub fs-4'></i>
-						</a>
-						<ul class="dropdown-menu dropdown-menu-end shadow-lg" aria-labelledby="dropdownMenuButton">
-							<li>
-								<h6 class="dropdown-header">Mail</h6>
-							</li>
-							<li><a class="dropdown-item" href="#">No new mail</a></li>
-						</ul>
-					</li>
-
-					<li class="nav-item dropdown me-3">
-						<a class="nav-link active dropdown-toggle text-gray-600" href="#" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+					<li class="nav-item dropdown ms-auto me-3">
+						<a class="nav-link active dropdown-toggle text-gray-600" href="#" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" title="Notifications" aria-label="Notifications">
 							<i class='bi bi-bell bi-sub fs-4'></i>
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end notification-dropdown shadow-lg" aria-labelledby="dropdownMenuButton">
@@ -91,12 +79,12 @@ $themeMazer = MainAsset::register($this);
 
 					<ul class="dropdown-menu dropdown-menu-end shadow-lg" aria-labelledby="dropdownMenuButton" style="min-width: 11rem;">
 						<li>
-							<a class="dropdown-item" href="#">
+							<a class="dropdown-item" href="<?= Url::current(['render' => '/user/profile']) ?>">
 								<i class="icon-mid bi bi-person me-2"></i> My Profile
 							</a>
 						</li>
 						<li>
-							<a class="dropdown-item" href="#">
+							<a class="dropdown-item" href="<?= Url::current(['render' => '/user/password']) ?>">
 								<i class="icon-mid bi bi-gear me-2"></i> Change Password
 							</a>
 						</li>
@@ -104,7 +92,7 @@ $themeMazer = MainAsset::register($this);
 							<hr class="dropdown-divider">
 						</li>
 						<li>
-							<a class="dropdown-item" href="#">
+							<a class="dropdown-item" href="<?= Url::toRoute(['/site/logout']) ?>">
 								<i class="icon-mid bi bi-box-arrow-left me-2"></i>
 								Logout
 							</a>
