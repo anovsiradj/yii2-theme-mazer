@@ -1,8 +1,8 @@
 {
     "name": "anovsiradj/yii2-theme-mazer",
     "license": "MIT",
-    "minimum-stability": "dev",
-    "prefer-stable": true,
+    "minimum-stability": "stable",
+    "prefer-stable": false,
     "config": {
         "allow-plugins": {
             "yiisoft/yii2-composer": true
@@ -14,7 +14,9 @@
         }
     },
     "require": {
-        "php": ">=7",
+        "php": ">=7"
+    },
+    "suggest": {
         "yiisoft/yii2": "*",
         "yiisoft/yii2-bootstrap5": "*"
     },
